@@ -75,7 +75,7 @@ if [[ -d $ICONS_SRC ]]; then
   mkdir -p "$ICON_DST"
   install_icon_link "$ICONS_SRC/pixelitos-dark"  "$ICON_DST/pixelitos-dark"
   install_icon_link "$ICONS_SRC/pixelitos-light" "$ICON_DST/pixelitos-light"
-  install_icon_link "$ICONS_SRC/icons"           "$ICON_DST/pixora"
+  install_icon_link "$ICONS/icons"           "$ICON_DST/pixora"
 
   gtk-update-icon-cache "$ICON_DST/pixora"          2>/dev/null || true
   gtk-update-icon-cache "$ICON_DST/pixelitos-dark"  2>/dev/null || true
@@ -97,7 +97,6 @@ if (( WITH_BAR )); then
     mkdir -p "$CONFIG_DIR/bar/modules" "$CONFIG_DIR/plugins"
 
     backup_if_changed "$BAR_SRC/shell.json" "$CONFIG_DIR/shell.json"
-    backup_if_changed "$BAR_SRC/shell.toml" "$CONFIG_DIR/shell.toml"
     backup_if_changed "$BAR_SRC/modules/arch-menu.qml" "$CONFIG_DIR/bar/modules/arch-menu.qml"
 
     if [[ -d $CONFIG_DIR/plugins/user.pill-bar ]] &&
@@ -108,14 +107,12 @@ if (( WITH_BAR )); then
     fi
 
     cp -- "$BAR_SRC/shell.json" "$CONFIG_DIR/shell.json"
-    cp -- "$BAR_SRC/shell.toml" "$CONFIG_DIR/shell.toml"
-    cp -- "$BAR_SRC/modules/arch-menu.qml" "$CONFIG_DIR/bar/modules/arch-menu.qml"
     rm -rf -- "$CONFIG_DIR/plugins/user.pill-bar"
     cp -r -- "$BAR_SRC/plugins/user.pill-bar" "$CONFIG_DIR/plugins/"
 
     omarchy-shell -q shell rescanPlugins || true
     omarchy-shell -q shell reloadConfig || true
-    echo "✓ Top bar installed (shell.json, shell.toml, arch-menu, user.pill-bar)"
+    echo "✓ Top bar installed (shell.json, arch-menu, user.pill-bar)"
   else
     echo "! Bar payload not found at $BAR_SRC" >&2
   fi
@@ -175,7 +172,7 @@ if [[ -d $ICONS_SRC ]]; then
   mkdir -p "$ICON_DST"
   install_icon_link "$ICONS_SRC/pixelitos-dark"  "$ICON_DST/pixelitos-dark"
   install_icon_link "$ICONS_SRC/pixelitos-light" "$ICON_DST/pixelitos-light"
-  install_icon_link "$ICONS_SRC/icons"           "$ICON_DST/pixora"
+  install_icon_link "$ICONS/icons"           "$ICON_DST/pixora"
 
   gtk-update-icon-cache "$ICON_DST/pixora"          2>/dev/null || true
   gtk-update-icon-cache "$ICON_DST/pixelitos-dark"  2>/dev/null || true

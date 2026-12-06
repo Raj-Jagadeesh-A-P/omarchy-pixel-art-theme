@@ -3,35 +3,37 @@
   "bar": {
     "position": "top",
     "transparent": false,
-    "centerAnchor": "omarchy.clock",
+    "centerAnchor": "",
     "layout": {
       "left": [
         {
-          "id": "user.arch-menu",
-          "type": "qml",
-          "source": "~/.config/omarchy/bar/modules/arch-menu.qml"
+          "id": "omarchy.menu"
         },
         {
           "id": "omarchy.workspaces"
         }
       ],
+      "centerBegin": [
+        {
+          "id": "omarchy.indicators"
+        }
+      ],
       "center": [
         {
           "id": "omarchy.clock",
-          "format": "dddd hh:mm AP",
+          "format": "dddd HH:mm",
           "formatAlt": "d MMMM 'W'ww yyyy"
+        }
+      ],
+      "centerEnd": [
+        {
+          "id": "omarchy.elsewhen"
         },
         {
           "id": "omarchy.weather"
         },
         {
           "id": "omarchy.system-update"
-        },
-        {
-          "id": "omarchy.voxtype"
-        },
-        {
-          "id": "omarchy.indicators"
         }
       ],
       "right": [
@@ -39,13 +41,25 @@
           "id": "omarchy.tray"
         },
         {
+          "id": "omarchy.camera"
+        },
+        {
+          "id": "omarchy.keyboard-layout"
+        },
+        {
+          "id": "omarchy.agents"
+        },
+        {
           "id": "omarchy.bluetooth"
         },
         {
-          "id": "omarchy.network"
+          "id": "omarchy.mv7plus"
         },
         {
           "id": "omarchy.audio"
+        },
+        {
+          "id": "omarchy.network"
         },
         {
           "id": "omarchy.monitor"
@@ -55,11 +69,25 @@
         }
       ]
     },
-    "id": "user.pill-bar"
+    "id": "omarchy.bar"
   },
   "idle": {
     "screensaver": 150,
     "lock": 300
+  },
+  "dock": {
+    "position": "bottom",
+    "background": "auto",
+    "pinned": [
+      "folio",
+      "omarchy-browser",
+      "omarchy-terminal",
+      "omarchy-agent",
+      "omacalc",
+      "omawrite",
+      "cliamp",
+      "Game Vibes"
+    ]
   },
   "plugins": []
 }
