@@ -1,6 +1,6 @@
 # Pixel Art Theme
 
-A retro-inspired theme for **Omarchy 4+ (Quattro)** that brings pixel-art aesthetics to your desktop. With nostalgic design elements, it captures the idea of classic 8-bit and 16-bit games and maintains everyday use.
+A retro-inspired theme for **Omarchy 4.6+ (Quattro)** that brings pixel-art aesthetics to your desktop. With nostalgic design elements, it captures the idea of classic 8-bit and 16-bit games and maintains everyday use.
 
 ![Pixel-Art Preview](preview.png)
 
@@ -19,21 +19,27 @@ bash ~/.config/omarchy/themes/pixel-art/install.sh
 ```
 
 This installs:
-- **Pixora icon pack** — symlinked to `~/.local/share/icons/` and applied via `icons.theme`. The links point at the theme clone rather than Omarchy's staged copy, because staging strips symlinks and the pack keeps ~1049 icon aliases (plus `pixelitos-light/128`) as symlinks
-- **Pixel-art top bar** — deploys `shell.json`, `shell.toml` (`size-horizontal = 30`), `bar/modules/arch-menu.qml` and the `user.pill-bar` plugin into `~/.config/omarchy/`, then rescans plugins and reloads the shell. Existing files are backed up with a `.bak.<timestamp>` suffix. Pass `--no-bar` to skip this step
-- **Persistence hook** — lives in `~/.config/omarchy/hooks/theme-set.d/` and re-links the icons on every pixel-art theme switch, so they never disappear when Omarchy re-stages themes. It also force-syncs the wallpaper after each switch (Quattro's shell reads the background symlink only at startup or via IPC)
+- **Pixora icon pack** — registered at `~/.config/omarchy/icons/pixora` so **Pixora** appears alongside **Original**, **Papercraft**, and **Arcade** in **Appearance → Icons** (`omarchy icons list` / `omarchy icons set pixora`)
+- **Pixel-art top bar** — deploys the Quattro 4.6-compatible `user.pill-bar` plugin (three split oval pills), `shell.json`, `shell.toml` (`size-horizontal = 30`), and `bar/modules/arch-menu.qml` into `~/.config/omarchy/`, then rescans plugins and reloads the shell. Existing files are backed up with a `.bak.<timestamp>` suffix. Pass `--no-bar` to skip this step
+- **Menu bar style switcher** — adds **Bar Style** (**Original** vs **Pill Bar**) under **Appearance → Menu Bar** via `~/.config/omarchy/extensions/omarchy-menu.jsonc`
+- **Persistence hook** — lives in `~/.config/omarchy/hooks/theme-set.d/` to keep icon links intact and sync the wallpaper on switch
 
 ```bash
 # Keep your existing bar configuration:
 bash ~/.config/omarchy/themes/pixel-art/install.sh --no-bar
 ```
 
+## Switching Bar Styles & Icon Packs
+
+- **Menu Bar Style**: **Super + Alt + Space** → **Appearance** → **Menu Bar** → **Bar Style** → **Pill Bar** or **Original** (or via CLI: `omarchy bar use user.pill-bar` / `omarchy bar reset`)
+- **Icon Pack**: **Super + Alt + Space** → **Appearance** → **Icons** → **Pixora** (alongside **Original**, **Papercraft**, and **Arcade**, or via CLI: `omarchy icons set pixora`)
+
 ## Wallpapers
 
 Seven bundled pixel-art backgrounds live in [`backgrounds/`](backgrounds/) and install with the theme.
 
 - **Super + Ctrl + Space** — open the background switcher
-- Or **Super + Alt + Space** → **Style** → **Background**
+- Or **Super + Alt + Space** → **Appearance** → **Background**
 
 If the desktop ever shows a stale image after a theme switch, refresh it manually:
 
@@ -43,13 +49,11 @@ omarchy-shell background refresh
 
 ## Top bar
 
-`install.sh` deploys the pixel-art pill bar, which uses the custom `user.pill-bar` plugin (three oval pills, 30px tall) plus the retro arch menu on the left. The layout lives in `~/.config/omarchy/shell.json`; size and font are set in `~/.config/omarchy/shell.toml`.
+`install.sh` deploys the pixel-art pill bar (`user.pill-bar`), which splits the bar into three oval pills (left, center, right) at 30px tall while supporting all Omarchy 4.6 features (`Opaque` / `Glassy` / `Clear` backgrounds, `centerBegin`/`center`/`centerEnd` sections, tray drawer, drag-to-reorder, and edge placement).
 
 - Customize widgets by editing `~/.config/omarchy/shell.json`, dragging widgets on the bar, or via `omarchy plugin list`
 - Change bar height with `[bar] size-horizontal` in `~/.config/omarchy/shell.toml`
 - To restore a previous configuration, copy back the matching `*.bak.<timestamp>` file
-
-The clock ships with a 12-hour format (`dddd hh:mm AP`). The workspaces widget uses numbered workspaces 1–5 persistent (up to 10) with a diamond marker on the active one.
 
 ## Color Palette
 

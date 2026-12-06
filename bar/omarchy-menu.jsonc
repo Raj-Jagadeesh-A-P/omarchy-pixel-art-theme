@@ -1,0 +1,18 @@
+{
+  "appearance.top-bar.style": {
+    "icon": "󰍜",
+    "label": "Bar Style"
+  },
+  "appearance.top-bar.style.original": {
+    "icon": "󰝤",
+    "label": "Original",
+    "checked": "[[ $(jq -r '.bar.id // \"omarchy.bar\"' \"$HOME/.config/omarchy/shell.json\" 2>/dev/null) == \"omarchy.bar\" ]]",
+    "action": "omarchy-bar use omarchy.bar"
+  },
+  "appearance.top-bar.style.pixel-art": {
+    "icon": "󰨇",
+    "label": "Pill Bar",
+    "checked": "[[ $(jq -r '.bar.id // \"\"' \"$HOME/.config/omarchy/shell.json\" 2>/dev/null) == \"user.pill-bar\" ]]",
+    "action": "omarchy-bar use user.pill-bar"
+  }
+}

@@ -10,11 +10,12 @@ WidgetButton {
   horizontalMargin: 7.5
   verticalPadding: 6
   fontSize: 14
+  centerFigures: false
 
   onPressed: function(button) {
     if (!root.bar) return
     if (button === Qt.RightButton)
-      root.bar.run("uwsm app -- xdg-terminal-exec")
+      root.bar.run("xdg-terminal-exec")
     else
       root.bar.run("omarchy-menu toggle root")
   }

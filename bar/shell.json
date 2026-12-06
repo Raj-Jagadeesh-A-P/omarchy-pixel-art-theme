@@ -1,13 +1,19 @@
 {
   "version": 1,
+  "idle": {
+    "screensaver": 150,
+    "lock": 300
+  },
   "bar": {
+    "id": "user.pill-bar",
     "position": "top",
-    "transparent": false,
-    "centerAnchor": "",
+    "background": "opaque",
     "layout": {
       "left": [
         {
-          "id": "omarchy.menu"
+          "id": "user.arch-menu",
+          "type": "qml",
+          "source": "~/.config/omarchy/bar/modules/arch-menu.qml"
         },
         {
           "id": "omarchy.workspaces"
@@ -21,8 +27,9 @@
       "center": [
         {
           "id": "omarchy.clock",
-          "format": "dddd HH:mm",
-          "formatAlt": "d MMMM 'W'ww yyyy"
+          "format": "dddd hh:mm AP",
+          "formatAlt": "d MMMM 'W'ww yyyy",
+          "verticalFormat": "HH\n\u2014\nmm"
         }
       ],
       "centerEnd": [
@@ -67,13 +74,9 @@
         {
           "id": "omarchy.power"
         }
-      ]
-    },
-    "id": "omarchy.bar"
-  },
-  "idle": {
-    "screensaver": 150,
-    "lock": 300
+      ],
+      "tray": []
+    }
   },
   "dock": {
     "position": "bottom",
